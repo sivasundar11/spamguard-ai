@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+
+# Extracted large dataset CSV (auto-extracted from enron_spam_data.zip by download_dataset.py)
+backend/datasets/*.csv
+*.log
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# MongoDB local data
+.mongodb_data/

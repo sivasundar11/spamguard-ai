@@ -1,0 +1,157 @@
+{
+  "algorithm": "Bidirectional LSTM Neural Network (TensorFlow / Keras)",
+  "framework": "TensorFlow 2.22.1",
+  "trained_at": "2027-01-01T15:50:47.292408+00:00",
+  "dataset": {
+    "name": "Enron-Spam Public Email Corpus",
+    "source": "https://github.com/MWiechmann/enron_spam_data",
+    "raw_records": 33716,
+    "non_empty_records": 33658,
+    "duplicates_removed": 3614,
+    "unique_records": 30044,
+    "ham_count": 15527,
+    "spam_count": 14517,
+    "train_size": 21030,
+    "validation_size": 4507,
+    "test_size": 4507,
+    "split_ratio": "70% Train / 15% Validation / 15% Test (Stratified)",
+    "preprocessing": [
+      "Merge email subject and message body",
+      "Decode HTML entities & strip HTML tags",
+      "Remove Subject prefix artifacts & lowercase text",
+      "Remove punctuation and non-alphanumeric symbols",
+      "Filter English stopwords",
+      "Deduplicate records prior to splitting (zero leakage)",
+      "Tokenize (max vocab 20000) & post-pad to 150 tokens"
+    ]
+  },
+  "hyperparameters": {
+    "max_vocab_size": 20000,
+    "actual_vocab_size": 20000,
+    "total_word_index": 128543,
+    "max_sequence_length": 150,
+    "embedding_dim": 64,
+    "lstm_units": 64,
+    "bidirectional": true,
+    "batch_size": 64,
+    "epochs_trained": 5,
+    "max_epochs": 15,
+    "optimizer": "Adam (lr=0.001)",
+    "loss_function": "Binary Crossentropy",
+    "classification_threshold": 0.5
+  },
+  "metrics": {
+    "training_accuracy": 0.998193,
+    "validation_accuracy": 0.991791,
+    "test_accuracy": 0.992456,
+    "precision": 0.989046,
+    "recall": 0.995407,
+    "f1_score": 0.992216,
+    "roc_auc": 0.999199,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          2306,
+          24
+        ],
+        [
+          10,
+          2167
+        ]
+      ],
+      "true_negative": 2306,
+      "false_positive": 24,
+      "false_negative": 10,
+      "true_positive": 2167,
+      "labels": [
+        "HAM (0)",
+        "SPAM (1)"
+      ]
+    },
+    "training_history": [
+      {
+        "epoch": 1,
+        "loss": 0.11914,
+        "val_loss": 0.04115,
+        "accuracy": 0.95183,
+        "val_accuracy": 0.98757
+      },
+      {
+        "epoch": 2,
+        "loss": 0.02106,
+        "val_loss": 0.03604,
+        "accuracy": 0.99353,
+        "val_accuracy": 0.99179
+      },
+      {
+        "epoch": 3,
+        "loss": 0.01279,
+        "val_loss": 0.04406,
+        "accuracy": 0.99639,
+        "val_accuracy": 0.99112
+      },
+      {
+        "epoch": 4,
+        "loss": 0.0082,
+        "val_loss": 0.04088,
+        "accuracy": 0.99738,
+        "val_accuracy": 0.99024
+      },
+      {
+        "epoch": 5,
+        "loss": 0.00233,
+        "val_loss": 0.04801,
+        "accuracy": 0.9991,
+        "val_accuracy": 0.98913
+      }
+    ]
+  },
+  "architecture": {
+    "model_name": "SpamGuard_BiLSTM",
+    "layers": [
+      {
+        "name": "word_embedding",
+        "type": "Embedding",
+        "output_shape": "(None, 150, 64)",
+        "params": 1280000
+      },
+      {
+        "name": "spatial_dropout",
+        "type": "SpatialDropout1D",
+        "output_shape": "(None, 150, 64)",
+        "params": 0
+      },
+      {
+        "name": "bidirectional_lstm",
+        "type": "Bidirectional",
+        "output_shape": "(None, 128)",
+        "params": 66048
+      },
+      {
+        "name": "dense_hidden",
+        "type": "Dense",
+        "output_shape": "(None, 64)",
+        "params": 8256
+      },
+      {
+        "name": "dense_dropout",
+        "type": "Dropout",
+        "output_shape": "(None, 64)",
+        "params": 0
+      },
+      {
+        "name": "spam_probability",
+        "type": "Dense",
+        "output_shape": "(None, 1)",
+        "params": 65
+      }
+    ],
+    "total_params": 1354369,
+    "trainable_params": 1354369,
+    "non_trainable_params": 0
+  },
+  "artifacts": {
+    "model_file": "ml/saved_model/spamguard_lstm.keras",
+    "tokenizer_file": "ml/tokenizer/tokenizer.json"
+  }
+}
